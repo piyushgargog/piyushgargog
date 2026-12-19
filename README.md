@@ -4,17 +4,47 @@ I build AI systems, retrieval pipelines, and developer tools. My focus: LLM reli
 
 Currently leading [Ekido](https://github.com/ekido-ai), a network that trains small AI models on spare GPUs, and the backend of [Vyana](https://vyanahealth.app), a live healthcare platform. Also building a compact code-repair model.
 
-## Projects
+## Featured
 
-- **[Ekido](https://github.com/ekido-ai)** — Trains small AI models on spare GPUs and pays only for verified work. If a GPU dies mid-run, the job resumes on another from the last trusted checkpoint. Started as GPUChain, Top 8 at InfraShift Hackathon. [Live testnet](https://ekido.duckdns.org).
-- **[Vyana](https://github.com/piyushgargog/vyana)** — Healthcare platform for web and mobile: prescriptions, dose reminders, lab reports in plain words, and an AI assistant that cites its sources. Live at [vyanahealth.app](https://vyanahealth.app).
-- **[Ember](https://github.com/piyushgargog/Ember)** — Encrypted life organizer for Android and web. An offline Gemma agent reads and runs your tasks, money, notes and reminders in Hinglish, English and Hindi. Local-first and end-to-end encrypted.
-- **[GitRewind](https://github.com/piyushgargog/gitrewind)** — A stateless GitHub year in review with an interactive repo diagram. Rust (Axum) backend, React frontend, read-only OAuth.
-- **[Takumi](https://github.com/piyushgargog/takumi)** — A local-first AI coding CLI written in Go.
-- **[DocuLens](https://github.com/piyushgargog/DocuLens)** — Ask questions about any PDF; answers grounded in the document, with page citations. [Live](https://doculens.duckdns.org).
-- **Agentic DermaGuard** — Six-agent skin lesion screening and triage. 1st Runner Up, JAI Agentic Hackathon.
-- **Veris-2B** — A compact language model for automated Python code repair.
-- **[Free GPU LLM Lab](https://github.com/piyushgargog/free-gpu-llm-lab)** — Reproducible experiments for running and optimizing open-weight LLMs on free GPU compute.
+### [Ekido](https://github.com/ekido-ai) · train on spare GPUs, pay only for what works
+*Formerly GPUChain. Top 8 at the InfraShift Hackathon. [Live testnet](https://ekido.xyz) (test USDC only, contracts unaudited).*
+
+A prototype GPU network for model training with three guarantees:
+
+- **Survives:** if a provider's GPU dies mid-run, the job moves to another GPU from its last trusted checkpoint, adapting micro-batch, gradient accumulation and precision to the new card while keeping every logical training step the same.
+- **Refuses:** a statistical quality test, fixed by hash before training starts, rejects bad work before anyone is paid. Two of three verifiers must sign.
+- **Settles:** the client's USDC budget waits in an escrow contract on Base Sepolia. Providers are paid per accepted step, and anyone can recompute every payout from the chain.
+
+What has actually run (every number traces to a raw result file in [ekido-core](https://github.com/ekido-ai/ekido-core)):
+
+- A provider was killed mid-run: noticed in 0.6 s, training resumed on another GPU 65 s later, 8 of 400 steps lost, final accuracy 90.7% on 2,000 test examples.
+- A replacement returned junk (24.8% against 89.2%). It was refused and paid 0.
+- One run was handed Tesla T4 → RTX 3060 → T4 and finished at 90.5%.
+
+It is split into one public repo per part: [coordinator](https://github.com/ekido-ai/ekido-coordinator) (scheduling, recovery, settlement), [platform](https://github.com/ekido-ai/ekido-platform) (accounts, API keys, payments), [workers](https://github.com/ekido-ai/ekido-workers) (device agent, training runtime, verifier), [inference](https://github.com/ekido-ai/ekido-inference) (Rust), [contracts](https://github.com/ekido-ai/ekido-contracts) (Solidity), [web](https://github.com/ekido-ai/ekido-web), [infra](https://github.com/ekido-ai/ekido-infra) and [core](https://github.com/ekido-ai/ekido-core).
+
+### [Vyana](https://github.com/piyushgargog/vyana) · healthcare in one calm place
+*Live at [vyanahealth.app](https://vyanahealth.app). A four-person project; I lead the backend. Web app and Android app, with CI and CodeQL workflows.*
+
+Prescriptions with dose reminders and refill warnings, lab reports explained in plain words, hospital appointments with a token number, verified doctors writing e-prescriptions, care plans approved by the doctor, drug-interaction checks, caregiver alerts for missed doses, and one-tap emergency help. The AI assistant answers in English, Hindi or Hinglish and cites trusted sources. Patients can share a time-limited health timeline with only the parts they pick, download all their data and delete their account any time.
+
+### [Agentic DermaGuard](https://github.com/piyushgargog/agentic-dermaguard) · six-agent skin lesion triage
+*1st Runner Up, JAI Agentic Hackathon (Track 2, Healthcare). Research prototype, not a clinical device.*
+
+Six agents (image quality, diagnosis, lesion analysis, context, safety, coordinator) give every dermoscopy image a 7-class prediction and exactly one disposition: auto-triage, refer, or re-image, with the reason and a tamper-evident audit trail. On HAM10000 the classifier reaches 0.885 accuracy, 0.847 macro F1 and 0.978 macro AUC on 1,942 images. The six agents cut wrongly auto-triaged cases from 49 to 22 in out-of-fold testing, and scored 0.845 (169 of 200) on the organisers' hidden set.
+
+### [DocuLens](https://github.com/piyushgargog/DocuLens) · answers you can verify
+*[Live](https://doculens.duckdns.org) · v4.0.0*
+
+A retrieval-augmented app for PDF, Word, text and Markdown files, with OCR for scanned pages. Answers come only from your documents and show the exact page and passage. If the answer is not there, it says so. Retrieval fuses BM25 with MiniLM embeddings over structure-aware chunks. It works with any LLM provider, with failover when one is rate-limited.
+
+## Also built
+
+- **[Ember](https://github.com/piyushgargog/Ember)** — Encrypted life organizer for Android and web. Say "rahul ko 500 udhaar diye" and it files the record. An on-device Gemma agent runs your tasks, bills, money, notes and medicines offline in Hinglish, English and Hindi. Local-first, end-to-end encrypted, and you host your own server on a free Cloudflare account.
+- **[Takumi](https://github.com/piyushgargog/takumi)** — A local-first AI coding CLI in Go. Works with Anthropic, OpenAI, OpenRouter, DeepSeek and local Ollama. Has a ReAct agent loop, a terminal UI, approval modes, dangerous-command screening and a path jail that keeps file tools inside the project.
+- **[Free GPU LLM Lab](https://github.com/piyushgargog/free-gpu-llm-lab)** — How far can open-weight LLM inference go on free GPUs? Measured experiments on Colab and Kaggle: quantization (NF4, GPTQ, GGUF), llama.cpp on 2× T4, speculative decoding and a reusable benchmark recorder. Every result is marked observed, in progress or not verified.
+- **[Sponsor Scout](https://github.com/piyushgargog/sponsor-scout)** — Finds and scores sponsors for college events, drafts source-linked outreach emails, and sends only after a human approves.
+- **Veris-2B** — A compact ~2B-parameter model for automated Python bug fixing, aimed at execution-verified repair. Under development: the dataset pipeline and evaluation harness are being built, and the model is not trained yet.
 
 ## Contact
 
