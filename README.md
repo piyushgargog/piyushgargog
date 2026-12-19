@@ -35,7 +35,7 @@ Type or say one line in Hinglish, English or Hindi and Ember files it: "kal shaa
 
 An on-device Gemma agent reads your records and acts on them offline, with one Undo: "bill paid kar do" asks which bill when two are due instead of guessing. On the phone the engine forces Gemma to follow Ember's answer format while it writes (constrained decoding), so even a small model cannot return a broken answer. It can also read bank SMS the parser missed and check the entries it made against the message.
 
-### 4. Agentic DermaGuard · six-agent skin lesion triage
+### 4. [Agentic DermaGuard](https://github.com/piyushgargog/agentic-dermaguard) · six-agent skin lesion triage
 *1st Runner Up, JAI Agentic Hackathon (Track 2, Healthcare). Research prototype, not a clinical device.*
 
 Six agents (image quality, diagnosis, lesion analysis, context, safety, coordinator) give every dermoscopy image a 7-class prediction and exactly one disposition: auto-triage, refer, or re-image, with the reason and a tamper-evident audit trail. On HAM10000 the classifier reaches 0.885 accuracy, 0.847 macro F1 and 0.978 macro AUC on 1,942 images. The six agents cut wrongly auto-triaged cases from 49 to 22 in out-of-fold testing, and scored 0.845 (169 of 200) on the organisers' hidden set.
