@@ -2,7 +2,7 @@
 
 I build AI systems, retrieval pipelines, and developer tools. My focus: LLM reliability, retrieval, and efficient inference.
 
-Currently leading [Ekido](https://github.com/ekido-ai) (distributed training on spare GPUs) and the backend of [Vyana](https://vyanahealth.app) (a live healthcare platform). Also building [Silt](https://github.com/piyushgargog/silt), [Ember](https://github.com/piyushgargog/Ember), and a compact code-repair model.
+Currently leading [Ekido](https://github.com/ekido-ai) (distributed training on spare GPUs), plus the backends of [Vyana](https://vyanahealth.app) and [Tekmerion](https://github.com/PrateekSharma8800/tekmerion). Also building [Silt](https://github.com/piyushgargog/silt), [Ember](https://github.com/piyushgargog/Ember), and a compact code-repair model.
 
 ## Featured
 
@@ -44,7 +44,12 @@ Keeps tasks, dependencies, sprints, memory, handoffs, releases, and file history
 
 Works standalone without Git (self-hosted and tested with `.git`, `.gitignore`, `.gitattributes`, and `git` removed from `PATH`), while keeping optional Git and GitHub bridges (`snap publish`, `siltpm gh`, webhooks) for public repos. Includes an MCP stdio bridge, a fail-closed Docker sandbox, encrypted portable backups, and an optional self-hosted HTTPS sync server (`siltpmd`) with PostgreSQL 17, OIDC/RBAC, SSE updates, name-based clones, and batched `SLBLDL01` blob transfers.
 
-### 5. [Agentic DermaGuard](https://github.com/piyushgargog/agentic-dermaguard) · six-agent skin lesion triage
+### 5. [Tekmerion](https://github.com/PrateekSharma8800/tekmerion) · cross out a source, see what falls
+*GENISYS '27 hackathon prototype by Team Outliers. Live at [tekmerion.vercel.app](https://tekmerion.vercel.app). Originally created by me (transferred to Prateek); I lead the backend (65 merged PRs, 67 commits).*
+
+A Rust citation-integrity prototype for students and thesis writers: paste a draft or ask a question, and it tracks which source every key line rests on. Cross out a retracted or bad source and unsupported lines fall while dependent lines are flagged to check again. Built OpenAI-compatible LLM failover with cooldowns, Okapi BM25 passage selection for long papers, PDF text-quality checks, SHA-256 hash-chain `/proof` logs, in-browser PII scrubbing, Markdown/JSON exports, gitleaks CI scanning, and live `/tower` and `/check` backend wiring.
+
+### 6. [Agentic DermaGuard](https://github.com/piyushgargog/agentic-dermaguard) · six-agent skin lesion triage
 *1st Runner Up, JAI Agentic Hackathon (Track 2, Healthcare). Research prototype, not a clinical device.*
 
 Six agents (image quality, diagnosis, lesion analysis, context, safety, coordinator) give every dermoscopy image a 7-class prediction and exactly one disposition: auto-triage, refer, or re-image, with the reason and a tamper-evident audit trail. On HAM10000 the classifier reaches 0.885 accuracy, 0.847 macro F1 and 0.978 macro AUC on 1,942 images. The six agents cut wrongly auto-triaged cases from 49 to 22 in out-of-fold testing, and scored 0.845 (169 of 200) on the organisers' hidden set.
@@ -57,9 +62,8 @@ Six agents (image quality, diagnosis, lesion analysis, context, safety, coordina
 - **[Sponsor Scout](https://github.com/piyushgargog/sponsor-scout)** — Finds and scores sponsors for college events, drafts source-linked outreach emails, and sends only after a human approves.
 - **Veris-2B** — A compact ~2B-parameter model for automated Python bug fixing, aimed at execution-verified repair. Under development: the dataset pipeline and evaluation harness are being built, and the model is not trained yet.
 
-## External contributions
+## Open-source contributions
 
-- **[Tekmerion](https://github.com/PrateekSharma8800/tekmerion)** ([live](https://tekmerion.vercel.app), GENISYS '27 hackathon prototype by Team Outliers) — **65 merged PRs** (67 commits). Rust citation-integrity prototype ("cross out a source, see what falls"): built OpenAI-compatible LLM failover with cooldowns, Okapi BM25 passage selection for long papers, PDF text-quality checks, SHA-256 hash-chain `/proof` logs, in-browser PII scrubbing, Markdown/JSON exports, gitleaks CI scanning, live `/tower` and `/check` wiring, and backend/core fixes.
 - **[useautumn/typescript](https://github.com/useautumn/typescript/pull/91)** — Open PR adding a worked example for AI credits with rollovers and a mid-cycle plan change.
 - **[microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs/pull/524709)** — Open PR submitting the `piyushgargog.siltpm` Windows package manifest.
 
