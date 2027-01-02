@@ -57,6 +57,12 @@ Six agents (image quality, diagnosis, lesion analysis, context, safety, coordina
 - **[Sponsor Scout](https://github.com/piyushgargog/sponsor-scout)** — Finds and scores sponsors for college events, drafts source-linked outreach emails, and sends only after a human approves.
 - **Veris-2B** — A compact ~2B-parameter model for automated Python bug fixing, aimed at execution-verified repair. Under development: the dataset pipeline and evaluation harness are being built, and the model is not trained yet.
 
+## External contributions
+
+- **[Tekmerion](https://github.com/PrateekSharma8800/tekmerion)** ([live](https://tekmerion.vercel.app), GENISYS '27 hackathon prototype by Team Outliers) — **65 merged PRs** (67 commits). Rust citation-integrity prototype ("cross out a source, see what falls"): built OpenAI-compatible LLM failover with cooldowns, Okapi BM25 passage selection for long papers, PDF text-quality checks, SHA-256 hash-chain `/proof` logs, in-browser PII scrubbing, Markdown/JSON exports, gitleaks CI scanning, live `/tower` and `/check` wiring, and backend/core fixes.
+- **[useautumn/typescript](https://github.com/useautumn/typescript/pull/91)** — Open PR adding a worked example for AI credits with rollovers and a mid-cycle plan change.
+- **[microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs/pull/524709)** — Open PR submitting the `piyushgargog.siltpm` Windows package manifest.
+
 ## Contact
 
 [Portfolio](https://piyushgargdev.xyz) · [LinkedIn](https://linkedin.com/in/piyushgargog) · hi@piyushgargdev.xyz
