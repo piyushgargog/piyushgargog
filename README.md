@@ -4,8 +4,6 @@ I build AI systems that show their evidence, and developer tools that run on you
 
 I founded [Ekido](https://ekido.xyz), lead the backend of [Vyana](https://vyanahealth.app) and [Tekmerion](https://tekmerion.vercel.app), and make [Silt](https://github.com/piyushgargog/silt) and [Ember](https://github.com/piyushgargog/Ember) on my own.
 
-**Open to 2027 internships** in LLM reliability, retrieval, backend and developer tools: hi@piyushgargdev.xyz
-
 | Project | What it is | Built with | Status |
 | --- | --- | --- | --- |
 | [Ekido](https://github.com/ekido-ai) | Small AI models trained on spare GPUs, checked before anyone is paid | Python, Rust, Solidity | Prototype, test payments only |
