@@ -57,4 +57,4 @@ Six agents decide whether an image can be triaged, needs a doctor or must be ret
 
 ## Contact
 
-[Portfolio](https://piyushgargdev.xyz) · [LinkedIn](https://www.linkedin.com/in/piyushgargog/) · hi@piyushgargdev.xyz
+[Portfolio](https://piyushgargdev.xyz) · [LinkedIn](https://www.linkedin.com/in/piyushgargog/) · [X](https://x.com/piyushgargdev) · hi@piyushgargdev.xyz
