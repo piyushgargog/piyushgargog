@@ -2,7 +2,7 @@
 
 I build AI systems, retrieval pipelines, and developer tools. My focus: LLM reliability, retrieval, and efficient inference.
 
-Currently leading [Ekido](https://github.com/ekido-ai), a network that trains small AI models on spare GPUs, and the backend of [Vyana](https://vyanahealth.app), a live healthcare platform. Also building a compact code-repair model.
+Currently leading [Ekido](https://github.com/ekido-ai), a network that trains small AI models on spare GPUs, and the backend of [Vyana](https://vyanahealth.app), a live healthcare platform. Also maintaining [Silt](https://github.com/piyushgargog/silt) and building a compact code-repair model.
 
 ## Featured
 
@@ -39,6 +39,13 @@ An on-device Gemma agent reads your records and acts on them offline, with one U
 *1st Runner Up, JAI Agentic Hackathon (Track 2, Healthcare). Research prototype, not a clinical device.*
 
 Six agents (image quality, diagnosis, lesion analysis, context, safety, coordinator) give every dermoscopy image a 7-class prediction and exactly one disposition: auto-triage, refer, or re-image, with the reason and a tamper-evident audit trail. On HAM10000 the classifier reaches 0.885 accuracy, 0.847 macro F1 and 0.978 macro AUC on 1,942 images. The six agents cut wrongly auto-triaged cases from 49 to 22 in out-of-fold testing, and scored 0.845 (169 of 200) on the organisers' hidden set.
+
+### 5. [Silt](https://github.com/piyushgargog/silt) · local-first project manager and snapshot VCS
+*v0.1.4. Docs and interactive labs at [piyushgargog.github.io/silt](https://piyushgargog.github.io/silt/). Available via [npm](https://www.npmjs.com/package/siltpm), [PyPI](https://pypi.org/project/siltpm/), Homebrew, Scoop, GHCR Docker, and a Windows installer.*
+
+Keeps tasks, dependencies, sprints, memory, handoffs, releases, and file history in one Go CLI (`siltpm`). Its built-in snapshot VCS stores full 64-hex SHA-256 Merkle commits with delta+solid packs (`SLPK3`), lanes, 3-way merges, built-in Ed25519 signing, pure-Go patch apply (`snap am`), native rules (`.siltpmignore` and `.siltpmattributes`), pinned subprojects, sparse clones, and journaled checkout recovery.
+
+Works standalone without Git (self-hosted and tested with `.git`, `.gitignore`, `.gitattributes`, and `git` removed from `PATH`), while keeping optional Git and GitHub bridges (`snap publish`, `siltpm gh`, webhooks) for public repos. Includes an MCP stdio bridge, a fail-closed Docker sandbox, encrypted portable backups, and an optional self-hosted HTTPS sync server (`siltpmd`) with PostgreSQL 17, OIDC/RBAC, SSE updates, name-based clones, and batched `SLBLDL01` blob transfers.
 
 ## Also built
 
